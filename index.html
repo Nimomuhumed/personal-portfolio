@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nimo Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <h2 class="logo">Nimo<span>.</span></h2>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home" class="home fade-in">
+    <div class="intro">
+      <img src="profile.jpeg" alt="Nimo Photo" class="profile-pic">
+      <h1>Hi, I'm <span>Nimo</span></h1>
+      <h3>A Virtual Assistant & Creative Designer</h3>
+      <p>
+        I specialize in Virtual Assistance, Training, Robotics, and Digital Design. 
+        I create posters, business cards, and social media content using Canva, 
+        and I’m skilled in Prompt Engineering to enhance digital workflows.
+      </p>
+
+      <div class="social-links">
+        <a href="https://linkedin.com/in/yourname" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://instagram.com/yourhandle" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="mailto:yourname@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+
+      <div class="buttons">
+        <a href="#contact" class="btn">Contact Me</a>
+        <a href="Nimo-CV.pdf" class="btn-outline" download>Download My CV</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services fade-in">
+    <h2 class="section-title">My Services</h2>
+    <div class="service-container">
+      <div class="service-card">
+        <h3>Virtual Assistance</h3>
+        <p>Reliable and efficient administrative support for smooth operations.</p>
+      </div>
+      <div class="service-card">
+        <h3>Training</h3>
+        <p>Empowering individuals and teams with hands-on digital learning.</p>
+      </div>
+      <div class="service-card">
+        <h3>Design</h3>
+        <p>Creative poster and business card designs using Canva with a unique touch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills fade-in">
+    <h2 class="section-title">My Skills</h2>
+    <div class="skill">
+      <p>Virtual Assistance</p>
+      <div class="bar"><div class="fill" style="width: 90%;"></div></div>
+    </div>
+    <div class="skill">
+      <p>Canva Design</p>
+      <div class="bar"><div class="fill" style="width: 85%;"></div></div>
+    </div>
+    <div class="skill">
+      <p>Prompt Engineering</p>
+      <div class="bar"><div class="fill" style="width: 80%;"></div></div>
+    </div>
+    <div class="skill">
+      <p>Training & Robotics</p>
+      <div class="bar"><div class="fill" style="width: 75%;"></div></div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="portfolio fade-in">
+    <h2 class="section-title">My Portfolio</h2>
+    <p class="section-subtitle">A glimpse of my creative work and digital designs</p>
+
+    <div class="portfolio-container">
+      <div class="portfolio-item">
+        <img src="poster1.jpg" alt="Poster Design" onclick="openLightbox(0)">
+        <div class="portfolio-info">
+          <h3>Poster Design</h3>
+          <p>Custom Canva poster design for events and social media.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="businesscard.jpg" alt="Business Card Design" onclick="openLightbox(1)">
+        <div class="portfolio-info">
+          <h3>Business Card</h3>
+          <p>Professional and clean business card design for clients.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="socialmedia.jpg" alt="Social Media Design" onclick="openLightbox(2)">
+        <div class="portfolio-info">
+          <h3>Social Media Post</h3>
+          <p>Engaging and aesthetic Canva social media templates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span class="close-btn" onclick="closeLightbox()">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Expanded Design">
+    <p id="lightbox-caption"></p>
+    <span class="nav-btn prev" onclick="changeSlide(-1)">&#10094;</span>
+    <span class="nav-btn next" onclick="changeSlide(1)">&#10095;</span>
+  </div>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact fade-in">
+    <h2 class="section-title">Contact Me</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Nimo Portfolio | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Fade-in animation on scroll
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.2 };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('appear');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+
+    // Lightbox gallery
+    const images = document.querySelectorAll('.portfolio-item img');
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      const img = images[index];
+      document.getElementById("lightbox").style.display = "block";
+      document.getElementById("lightbox-img").src = img.src;
+      document.getElementById("lightbox-caption").textContent = img.alt;
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
+
+    function changeSlide(step) {
+      currentIndex += step;
+      if (currentIndex >= images.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = images.length - 1;
+      const img = images[currentIndex];
+      document.getElementById("lightbox-img").src = img.src;
+      document.getElementById("lightbox-caption").textContent = img.alt;
+    }
+  </script>
+</body>
+</html>
